@@ -5,7 +5,7 @@
 [![Type Hints](https://img.shields.io/badge/Python-TypedDict-green)](https://docs.python.org/3/library/typing.html)
 
 ## 📌 Overview
-
+ 
 This repository demonstrates the use of Python's `TypedDict` to define the expected structure of dictionary-based data.
 
 In Generative AI applications, LLMs often produce information that needs to follow a predictable format. A defined schema can make that information easier to organize and use in Python applications.
