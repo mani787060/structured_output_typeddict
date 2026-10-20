@@ -1,33 +1,89 @@
-# Gemini Structured Output with TypedDict
+# Structured Output with TypedDict
+
 [![Python](https://img.shields.io/badge/Python-3.9%2B-blue)](https://www.python.org/)
-[![LangChain](https://img.shields.io/badge/Framework-LangChain-green)](https://www.langchain.com/)
-[![Google AI](https://img.shields.io/badge/Model-Gemini%20Pro-4285F4)](https://ai.google.dev/)
+[![Generative AI](https://img.shields.io/badge/Focus-Generative%20AI-purple)](https://ai.google.dev/)
+[![Type Hints](https://img.shields.io/badge/Python-TypedDict-green)](https://docs.python.org/3/library/typing.html)
 
-## 🏗️ Project Overview
-This repository demonstrates how to extract **Structured Data** from Google Gemini using Python's native `TypedDict`. While Pydantic is often used for heavy validation, `TypedDict` provides a more "Pythonic" and lightweight alternative. This project showcases how to force an LLM to return data in a predictable dictionary format, making it easy to integrate AI outputs directly into existing Python workflows.
+## 📌 Overview
 
----
+This repository demonstrates the use of Python's `TypedDict` to define the expected structure of dictionary-based data.
 
-## 🛠️ Key Technical Implementations
+In Generative AI applications, LLMs often produce information that needs to follow a predictable format. A defined schema can make that information easier to organize and use in Python applications.
 
-### 1. Schema-Driven Extraction
-* **TypedDict Definition:** Defining fixed keys and value types (e.g., `str`, `int`, `list`) using standard Python typing.
-* **Structural Constraints:** Using the schema to guide the LLM's response format, ensuring high-fidelity data extraction.
+`TypedDict` provides a lightweight way to describe dictionary keys and their expected value types using Python's type-hinting system.
 
-### 2. LangChain Orchestration
-* **`with_structured_output`:** Utilizing the native LangChain interface to bind the TypedDict class directly to the Gemini Pro model.
-* **Automatic Parsing:** Bypassing manual JSON parsing logic by letting the LangChain engine transform the raw response into a dictionary.
+## 🎯 Learning Objectives
 
-### 3. Flexible Data Modeling
-* **Optional Keys:** Implementing `Required` and `NotRequired` (Python 3.11+) to handle missing or optional information in the source text.
-* **Type Safety:** Improving developer experience with IDE autocompletion for extracted dictionary keys.
+- Understand the purpose of Python's `TypedDict`.
+- Define dictionary structures with expected key and value types.
+- Improve code readability using type hints.
+- Understand how structured data representations relate to Generative AI workflows.
+- Distinguish between type annotations and runtime data validation.
 
----
+## 🛠️ Key Concepts
 
-## 💻 Tech Stack
-* **Language:** Python 3.9+
-* **Orchestration:** LangChain (`langchain-core`, `langchain-google-genai`)
-* **Core Logic:** Python `typing.TypedDict`
-* **Model:** Google Gemini Pro
-* **Environment:** `python-dotenv`
+### 1. Typed Dictionary Definition
+
+`TypedDict` lets you describe the expected structure of a dictionary by specifying its keys and value types.
+
+For example:
+
+```python
+from typing import TypedDict
+
+class Person(TypedDict):
+    name: str
+    age: int
+```
+
+This defines a dictionary structure with a `name` field expected to contain a string and an `age` field expected to contain an integer.
+
+### 2. Type Hints and Data Structure
+
+Type hints make the intended structure of data easier to understand and help supported IDEs and static type checkers identify potential type mismatches.
+
+### 3. Important Limitation
+
+`TypedDict` does **not** validate values at runtime by itself. For example, a dictionary containing `"35"` as a string for the `age` field may still be created, even though the type annotation specifies `int`.
+
+If runtime validation is required, consider tools such as Pydantic.
+
+## 🧰 Tech Stack
+
+- **Language:** Python
+- **Core Concept:** `typing.TypedDict`
+- **Application Area:** Structured data for Generative AI workflows
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Python 3.9 or a compatible version
+- A code editor or Python environment
+
+### Run the Example
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/mani787060/structured_output_typeddict.git
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd structured_output_typeddict
+   ```
+
+3. Run the Python file:
+
+   ```bash
+   python app.py
+   ```
+
+   Replace `app.py` with your actual Python filename if it differs.
+
+## 📚 Key Takeaway
+
+`TypedDict` is useful for documenting the expected structure of dictionary data, but it is not a runtime validation system. Understanding this distinction is important when building reliable Python applications and working with structured outputs in Generative AI.
 
