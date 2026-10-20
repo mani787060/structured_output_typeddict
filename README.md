@@ -48,7 +48,7 @@ Type hints make the intended structure of data easier to understand and help sup
 
 If runtime validation is required, consider tools such as Pydantic.
 
-## 🧰 Tech Stack
+## 🧰 Tech Stacks
 
 - **Language:** Python
 - **Core Concept:** `typing.TypedDict`
@@ -86,4 +86,3 @@ If runtime validation is required, consider tools such as Pydantic.
 ## 📚 Key Takeaway
 
 `TypedDict` is useful for documenting the expected structure of dictionary data, but it is not a runtime validation system. Understanding this distinction is important when building reliable Python applications and working with structured outputs in Generative AI.
-
